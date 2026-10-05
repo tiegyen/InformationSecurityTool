@@ -11,6 +11,7 @@ namespace InformationSecurityTool
         /// <summary>
         /// The main entry point for the application.
         /// </summary>
+        /// testing
         [STAThread]
         static void Main()
         {
