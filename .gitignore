@@ -426,3 +426,9 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# RSA output and test files
+*.pem
+rsa_*key*.txt
+test_document*
+*.enc
