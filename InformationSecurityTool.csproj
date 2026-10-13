@@ -8,4 +8,12 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Remove="BitcoinLogic.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="BitcoinLogic.cs" />
+  </ItemGroup>
+
 </Project>
