@@ -87,6 +87,10 @@ namespace InformationSecurityTool
             using (SaveFileDialog sfd = new SaveFileDialog())
             {
                 sfd.Title = "Lưu file bản mã";
+                sfd.Filter = "Encrypted Files (*.enc)|*.enc|All Files (*.*)|*.*"; 
+                sfd.DefaultExt = "enc"; 
+                sfd.AddExtension = true;
+
                 if (sfd.ShowDialog() == DialogResult.OK)
                 {
                     txtOutputFile.Text = sfd.FileName;
@@ -136,6 +140,10 @@ namespace InformationSecurityTool
             using (SaveFileDialog sfd = new SaveFileDialog())
             {
                 sfd.Title = "Lưu file phục hồi sau giải mã";
+                sfd.Filter = "Text Files (*.txt)|*.txt|All Files (*.*)|*.*"; // Lọc sẵn file txt
+                sfd.DefaultExt = "txt"; // Tự động thêm đuôi .txt
+                sfd.AddExtension = true;
+
                 if (sfd.ShowDialog() == DialogResult.OK)
                 {
                     txtDecryptedFile.Text = sfd.FileName;
