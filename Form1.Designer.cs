@@ -30,7 +30,7 @@
         {
             btnAes_Click = new Button();
             button2 = new Button();
-            button3 = new Button();
+            btnRsa_Click = new Button();
             btnDes3Des_Click = new Button();
             SuspendLayout();
             // 
@@ -53,14 +53,15 @@
             button2.Text = "Wallet & ECDSA";
             button2.UseVisualStyleBackColor = true;
             // 
-            // button3
+            // btnRsa_Click
             // 
-            button3.Location = new Point(199, 27);
-            button3.Name = "button3";
-            button3.Size = new Size(106, 59);
-            button3.TabIndex = 0;
-            button3.Text = "RSA";
-            button3.UseVisualStyleBackColor = true;
+            btnRsa_Click.Location = new Point(199, 27);
+            btnRsa_Click.Name = "btnRsa_Click";
+            btnRsa_Click.Size = new Size(106, 59);
+            btnRsa_Click.TabIndex = 0;
+            btnRsa_Click.Text = "RSA";
+            btnRsa_Click.UseVisualStyleBackColor = true;
+            btnRsa_Click.Click += btnRsa_Click_Click;
             // 
             // btnDes3Des_Click
             // 
@@ -78,7 +79,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(337, 181);
             Controls.Add(btnDes3Des_Click);
-            Controls.Add(button3);
+            Controls.Add(btnRsa_Click);
             Controls.Add(button2);
             Controls.Add(btnAes_Click);
             Name = "FormMain";
@@ -90,7 +91,7 @@
 
         private Button btnAes_Click;
         private Button button2;
-        private Button button3;
+        private Button btnRsa_Click;
         private Button btnDes3Des_Click;
     }
 }

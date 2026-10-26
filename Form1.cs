@@ -18,5 +18,11 @@ namespace InformationSecurityTool
             DesTripleDesForm desForm = new DesTripleDesForm();
             desForm.Show();
         }
+
+        private void btnRsa_Click_Click(object sender, EventArgs e)
+        {
+            RsaForm rsaForm = new RsaForm();
+            rsaForm.Show();
+        }
     }
 }
