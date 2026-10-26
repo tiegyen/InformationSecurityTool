@@ -15,7 +15,7 @@ namespace InformationSecurityTool.Member03
 
             byte[] plainBytes = Encoding.UTF8.GetBytes(plainText);
             byte[] keyBytes = Encoding.UTF8.GetBytes(key.Substring(0, 8));
-
+            
             using (var des = DES.Create())
             {
                 des.Key = keyBytes;

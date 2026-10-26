@@ -1,6 +1,6 @@
 ﻿namespace InformationSecurityTool
 {
-    partial class Form1
+    partial class FormMain
     {
         /// <summary>
         ///  Required designer variable.
@@ -28,12 +28,67 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "Form1";
+            button1 = new Button();
+            button2 = new Button();
+            button3 = new Button();
+            button4 = new Button();
+            SuspendLayout();
+            // 
+            // button1
+            // 
+            button1.Location = new Point(30, 27);
+            button1.Name = "button1";
+            button1.Size = new Size(106, 59);
+            button1.TabIndex = 0;
+            button1.Text = "AES ";
+            button1.UseVisualStyleBackColor = true;
+            // 
+            // button2
+            // 
+            button2.Location = new Point(188, 92);
+            button2.Name = "button2";
+            button2.Size = new Size(137, 44);
+            button2.TabIndex = 0;
+            button2.Text = "Wallet & ECDSA";
+            button2.UseVisualStyleBackColor = true;
+            // 
+            // button3
+            // 
+            button3.Location = new Point(199, 27);
+            button3.Name = "button3";
+            button3.Size = new Size(106, 59);
+            button3.TabIndex = 0;
+            button3.Text = "RSA";
+            button3.UseVisualStyleBackColor = true;
+            // 
+            // button4
+            // 
+            button4.Location = new Point(12, 92);
+            button4.Name = "button4";
+            button4.Size = new Size(138, 42);
+            button4.TabIndex = 0;
+            button4.Text = "DES/TripleDES";
+            button4.UseVisualStyleBackColor = true;
+            // 
+            // FormMain
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(337, 181);
+            Controls.Add(button4);
+            Controls.Add(button3);
+            Controls.Add(button2);
+            Controls.Add(button1);
+            Name = "FormMain";
+            Text = "Main Form";
+            ResumeLayout(false);
         }
 
         #endregion
+
+        private Button button1;
+        private Button button2;
+        private Button button3;
+        private Button button4;
     }
 }
