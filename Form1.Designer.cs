@@ -28,20 +28,21 @@
         /// </summary>
         private void InitializeComponent()
         {
-            button1 = new Button();
+            btnAes_Click = new Button();
             button2 = new Button();
             button3 = new Button();
             button4 = new Button();
             SuspendLayout();
             // 
-            // button1
+            // btnAes_Click
             // 
-            button1.Location = new Point(30, 27);
-            button1.Name = "button1";
-            button1.Size = new Size(106, 59);
-            button1.TabIndex = 0;
-            button1.Text = "AES ";
-            button1.UseVisualStyleBackColor = true;
+            btnAes_Click.Location = new Point(30, 27);
+            btnAes_Click.Name = "btnAes_Click";
+            btnAes_Click.Size = new Size(106, 59);
+            btnAes_Click.TabIndex = 0;
+            btnAes_Click.Text = "AES ";
+            btnAes_Click.UseVisualStyleBackColor = true;
+            btnAes_Click.Click += btnAes_Click_Click;
             // 
             // button2
             // 
@@ -78,7 +79,7 @@
             Controls.Add(button4);
             Controls.Add(button3);
             Controls.Add(button2);
-            Controls.Add(button1);
+            Controls.Add(btnAes_Click);
             Name = "FormMain";
             Text = "Main Form";
             ResumeLayout(false);
@@ -86,7 +87,7 @@
 
         #endregion
 
-        private Button button1;
+        private Button btnAes_Click;
         private Button button2;
         private Button button3;
         private Button button4;

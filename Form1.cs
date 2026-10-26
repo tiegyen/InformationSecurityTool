@@ -6,5 +6,11 @@ namespace InformationSecurityTool
         {
             InitializeComponent();
         }
+
+        private void btnAes_Click_Click(object sender, EventArgs e)
+        {
+            AesTestUI aesForm = new AesTestUI();
+            aesForm.Show();
+        }
     }
 }

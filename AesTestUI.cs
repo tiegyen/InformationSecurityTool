@@ -1,9 +1,9 @@
-using TestAes;
+using InformationSecurityTool.AES;
 using System;
 using System.IO;
 using System.Text;
 using System.Windows.Forms;
-namespace AesTestUI
+namespace InformationSecurityTool
 {
     public partial class AesTestUI : Form
     {
