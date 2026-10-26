@@ -1,4 +1,4 @@
-﻿namespace AesTestUI
+﻿namespace InformationSecurityTool
 {
     partial class AesTestUI
     {
