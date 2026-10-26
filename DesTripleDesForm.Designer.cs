@@ -127,7 +127,7 @@
             btnDecrypt.Name = "btnDecrypt";
             btnDecrypt.Size = new Size(94, 29);
             btnDecrypt.TabIndex = 8;
-            btnDecrypt.Text = "Encrypt";
+            btnDecrypt.Text = "Decrypt";
             btnDecrypt.UseVisualStyleBackColor = true;
             btnDecrypt.Click += btnDecrypt_Click;
             // 
@@ -148,6 +148,7 @@
             Controls.Add(cbAlgorithm);
             Name = "DesTripleDesForm";
             Text = "DesTripleDesForm";
+            Load += DesTripleDesForm_Load_1;
             ResumeLayout(false);
             PerformLayout();
         }

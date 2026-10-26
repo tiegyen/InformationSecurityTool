@@ -36,7 +36,7 @@ namespace InformationSecurityTool
         {
             try
             {
-                string plainText = txtPlaintext.Text;
+                string plainText = txtPlaintext1.Text;
                 string key = txtKey.Text;
                 string selectedAlgo = cbAlgorithm.SelectedItem?.ToString();
                 string result = "";
@@ -73,7 +73,7 @@ namespace InformationSecurityTool
         {
             try
             {
-                string cipherText = txtPlaintext.Text; // Lấy chuỗi từ ô input để giải mã
+                string cipherText = txtPlaintext1.Text; 
                 string key = txtKey.Text;
                 string selectedAlgo = cbAlgorithm.SelectedItem?.ToString();
                 string result = "";
@@ -104,6 +104,11 @@ namespace InformationSecurityTool
             {
                 MessageBox.Show("Lỗi giải mã (Kiểm tra lại Key hoặc định dạng Base64): " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void DesTripleDesForm_Load_1(object sender, EventArgs e)
+        {
+
         }
     }
 }
