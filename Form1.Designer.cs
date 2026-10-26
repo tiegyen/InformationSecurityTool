@@ -31,7 +31,7 @@
             btnAes_Click = new Button();
             button2 = new Button();
             button3 = new Button();
-            button4 = new Button();
+            btnDes3Des_Click = new Button();
             SuspendLayout();
             // 
             // btnAes_Click
@@ -62,21 +62,22 @@
             button3.Text = "RSA";
             button3.UseVisualStyleBackColor = true;
             // 
-            // button4
+            // btnDes3Des_Click
             // 
-            button4.Location = new Point(12, 92);
-            button4.Name = "button4";
-            button4.Size = new Size(138, 42);
-            button4.TabIndex = 0;
-            button4.Text = "DES/TripleDES";
-            button4.UseVisualStyleBackColor = true;
+            btnDes3Des_Click.Location = new Point(12, 92);
+            btnDes3Des_Click.Name = "btnDes3Des_Click";
+            btnDes3Des_Click.Size = new Size(138, 42);
+            btnDes3Des_Click.TabIndex = 0;
+            btnDes3Des_Click.Text = "DES/TripleDES";
+            btnDes3Des_Click.UseVisualStyleBackColor = true;
+            btnDes3Des_Click.Click += btnDes3Des_Click_Click;
             // 
             // FormMain
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(337, 181);
-            Controls.Add(button4);
+            Controls.Add(btnDes3Des_Click);
             Controls.Add(button3);
             Controls.Add(button2);
             Controls.Add(btnAes_Click);
@@ -90,6 +91,6 @@
         private Button btnAes_Click;
         private Button button2;
         private Button button3;
-        private Button button4;
+        private Button btnDes3Des_Click;
     }
 }

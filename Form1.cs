@@ -12,5 +12,11 @@ namespace InformationSecurityTool
             AesTestUI aesForm = new AesTestUI();
             aesForm.Show();
         }
+
+        private void btnDes3Des_Click_Click(object sender, EventArgs e)
+        {
+            DesTripleDesForm desForm = new DesTripleDesForm();
+            desForm.Show();
+        }
     }
 }
