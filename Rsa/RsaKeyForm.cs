@@ -479,6 +479,18 @@ namespace RsaTool
             }
         }
 
+        private void InitializeComponent()
+        {
+            SuspendLayout();
+            // 
+            // RsaKeyForm
+            // 
+            ClientSize = new Size(599, 253);
+            Name = "RsaKeyForm";
+            ResumeLayout(false);
+
+        }
+
         /// <summary>
         /// Xử lý sự kiện khi người dùng bấm OK:
         /// - Kiểm tra khóa hợp lệ theo từng chế độ (mã hóa cần N, E; giải mã cần N, D).
