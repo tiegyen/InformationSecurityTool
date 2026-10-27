@@ -19,8 +19,8 @@ namespace InformationSecurityTool
             InitializeComponent();
 
             // Gắn sự kiện cho các nút
-            btnBrowse.Click += btnBrowse_Click;
-            btnDecrypt.Click += btnDecrypt_Click;
+            //btnBrowse.Click += btnBrowse_Click;
+            //btnDecrypt.Click += btnDecrypt_Click;
         }
 
         // Mã hóa

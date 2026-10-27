@@ -1,4 +1,4 @@
-﻿namespace InformationSecurityTool
+namespace InformationSecurityTool
 {
     partial class Form3
     {
@@ -49,7 +49,8 @@
             lblDigitalSign = new Label();
             lblSign = new Label();
             rtbSign = new RichTextBox();
-            btnVerifySignature = new Button();
+            btnSign = new Button();
+            btnVerify = new Button();
             lblVerifyStatus = new Label();
             rtbVerifyStatus = new RichTextBox();
             panel1.SuspendLayout();
@@ -282,16 +283,27 @@
             rtbSign.Text = "";
             rtbSign.TextChanged += rtbSign_TextChanged;
             // 
-            // btnVerifySignature
+            // btnSign
             // 
-            btnVerifySignature.Font = new Font("Segoe UI Semibold", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnVerifySignature.Location = new Point(399, 469);
-            btnVerifySignature.Name = "btnVerifySignature";
-            btnVerifySignature.Size = new Size(171, 42);
-            btnVerifySignature.TabIndex = 11;
-            btnVerifySignature.Text = "Verify Signature";
-            btnVerifySignature.UseVisualStyleBackColor = true;
-            btnVerifySignature.Click += btnVerifySignature_Click;
+            btnSign.Font = new Font("Segoe UI Semibold", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnSign.Location = new Point(399, 469);
+            btnSign.Name = "btnSign";
+            btnSign.Size = new Size(171, 42);
+            btnSign.TabIndex = 11;
+            btnSign.Text = "Sign";
+            btnSign.UseVisualStyleBackColor = true;
+            btnSign.Click += btnSign_Click;
+            // 
+            // btnVerify
+            // 
+            btnVerify.Font = new Font("Segoe UI Semibold", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnVerify.Location = new Point(580, 469);
+            btnVerify.Name = "btnVerify";
+            btnVerify.Size = new Size(171, 42);
+            btnVerify.TabIndex = 14;
+            btnVerify.Text = "Verify";
+            btnVerify.UseVisualStyleBackColor = true;
+            btnVerify.Click += btnVerify_Click;
             // 
             // lblVerifyStatus
             // 
@@ -321,7 +333,8 @@
             ClientSize = new Size(1260, 751);
             Controls.Add(rtbVerifyStatus);
             Controls.Add(lblVerifyStatus);
-            Controls.Add(btnVerifySignature);
+            Controls.Add(btnVerify);
+            Controls.Add(btnSign);
             Controls.Add(rtbSign);
             Controls.Add(lblSign);
             Controls.Add(lblDigitalSign);
@@ -367,7 +380,8 @@
         private Label lblDigitalSign;
         private Label lblSign;
         private RichTextBox rtbSign;
-        private Button btnVerifySignature;
+        private Button btnSign;
+        private Button btnVerify;
         private Label lblVerifyStatus;
         private RichTextBox rtbVerifyStatus;
     }

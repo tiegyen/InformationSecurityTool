@@ -1,4 +1,3 @@
-﻿
 using System;
 using System.Security.Cryptography;
 using System.Text;
@@ -178,9 +177,7 @@ namespace InformationSecurityTool
         }
 
         // Alice signs the current plaintext using Alice's private key.
-        // This method is called by the Verify Signature button because
-        // the current Designer has no separate Sign button.
-        private void btnVerifySignature_Click(object sender, EventArgs e)
+        private void btnSign_Click(object sender, EventArgs e)
         {
             if (aliceRsa == null)
             {
@@ -197,8 +194,6 @@ namespace InformationSecurityTool
                 return;
             }
 
-            // If the textbox currently contains a Base64 ciphertext,
-            // ask the user to restore the original message before signing.
             try
             {
                 byte[] data = Encoding.UTF8.GetBytes(text);
@@ -212,8 +207,7 @@ namespace InformationSecurityTool
                 signedPlaintext = text;
 
                 rtbVerifyStatus.Text =
-                    "Signature created. Click Verify Signature again " +
-                    "to verify it.";
+                    "Signature created. Click Verify to check it.";
             }
             catch (Exception ex)
             {
@@ -222,6 +216,56 @@ namespace InformationSecurityTool
                     "Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
+            }
+        }
+
+        // Verify signature using Alice's public key (SHA256, PSS)
+        private void btnVerify_Click(object sender, EventArgs e)
+        {
+            if (aliceRsa == null)
+            {
+                MessageBox.Show("Vui lòng nhấn Generate Key trước.");
+                return;
+            }
+
+            string text = rtbPlaintext.Text;
+            string sigBase64 = rtbSign.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(text) || string.IsNullOrWhiteSpace(sigBase64))
+            {
+                MessageBox.Show("Vui lòng nhập văn bản và chữ ký cần kiểm tra.");
+                return;
+            }
+
+            byte[] signatureBytes;
+            try
+            {
+                signatureBytes = Convert.FromBase64String(sigBase64);
+            }
+            catch (FormatException)
+            {
+                rtbVerifyStatus.Text = "Chữ ký không hợp lệ (sai định dạng)";
+                return;
+            }
+
+            try
+            {
+                byte[] data = Encoding.UTF8.GetBytes(text);
+
+                using RSA alicePub = RSA.Create();
+                alicePub.ImportSubjectPublicKeyInfo(aliceRsa.ExportSubjectPublicKeyInfo(), out _);
+
+                bool isValid = alicePub.VerifyData(
+                    data,
+                    signatureBytes,
+                    HashAlgorithmName.SHA256,
+                    RSASignaturePadding.Pss);
+
+                rtbVerifyStatus.Text = isValid ? "HỢP LỆ" : "KHÔNG HỢP LỆ";
+            }
+            catch (Exception)
+            {
+                rtbVerifyStatus.Text = "KHÔNG HỢP LỆ";
             }
         }
 

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Globalization;
 using System.IO;
 using System.Numerics;
@@ -444,6 +444,9 @@ namespace RsaTool
                     remainingBytes -= bytesToWrite;
                 }
             }
+
+            if (remainingBytes > 0)
+                throw new InvalidDataException("Dữ liệu bản mã bị thiếu khối so với độ dài gốc trong header.");
         }
 
         /// <summary>
