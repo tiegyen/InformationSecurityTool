@@ -1,14 +1,16 @@
 ﻿using System;
 using System.Text;
 using System.Security.Cryptography;
+using System.IO; 
 
-namespace InformationSecurityTool.Member03 
+namespace InformationSecurityTool.Member03
 {
     public class TripleDESAlgorithm
     {
-        public static string Encrypt(string plainText, string key)
+        public static void Encrypt(string inputFilePath, string outputFilePath, string key)
         {
-            byte[] plainBytes = Encoding.UTF8.GetBytes(plainText);
+            byte[] plainBytes = File.ReadAllBytes(inputFilePath);
+
             byte[] keyBytes = Encoding.UTF8.GetBytes(key.PadRight(24, '0').Substring(0, 24));
 
             using (var tdes = TripleDES.Create())
@@ -20,14 +22,16 @@ namespace InformationSecurityTool.Member03
                 using (var encryptor = tdes.CreateEncryptor())
                 {
                     byte[] cipherBytes = encryptor.TransformFinalBlock(plainBytes, 0, plainBytes.Length);
-                    return Convert.ToBase64String(cipherBytes);
+
+                    File.WriteAllBytes(outputFilePath, cipherBytes);
                 }
             }
         }
 
-        public static string Decrypt(string cipherText, string key)
+        public static void Decrypt(string inputFilePath, string outputFilePath, string key)
         {
-            byte[] cipherBytes = Convert.FromBase64String(cipherText);
+            byte[] cipherBytes = File.ReadAllBytes(inputFilePath);
+
             byte[] keyBytes = Encoding.UTF8.GetBytes(key.PadRight(24, '0').Substring(0, 24));
 
             using (var tdes = TripleDES.Create())
@@ -39,7 +43,8 @@ namespace InformationSecurityTool.Member03
                 using (var decryptor = tdes.CreateDecryptor())
                 {
                     byte[] plainBytes = decryptor.TransformFinalBlock(cipherBytes, 0, cipherBytes.Length);
-                    return Encoding.UTF8.GetString(plainBytes);
+
+                    File.WriteAllBytes(outputFilePath, plainBytes);
                 }
             }
         }
