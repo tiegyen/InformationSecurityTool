@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Text;
 using System.Security.Cryptography;
 
@@ -32,6 +32,11 @@ namespace InformationSecurityTool.Member03
 
         public static string Decrypt(string cipherText, string key)
         {
+            if (string.IsNullOrEmpty(key) || key.Length < 8)
+            {
+                throw new ArgumentException("Khóa DES phải có ít nhất 8 ký tự.");
+            }
+
             byte[] cipherBytes = Convert.FromBase64String(cipherText);
             byte[] keyBytes = Encoding.UTF8.GetBytes(key.Substring(0, 8));
 

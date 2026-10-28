@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -17,10 +17,6 @@ namespace InformationSecurityTool
         public AesForm()
         {
             InitializeComponent();
-
-            // Gắn sự kiện cho các nút
-            //btnBrowse.Click += btnBrowse_Click;
-            //btnDecrypt.Click += btnDecrypt_Click;
         }
 
         // Mã hóa
