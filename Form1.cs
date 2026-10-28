@@ -56,5 +56,10 @@ namespace InformationSecurityTool
         {
             OpenTripleDes();
         }
+
+        private void PanelContent1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }

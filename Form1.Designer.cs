@@ -76,6 +76,7 @@
             PanelContent1.Name = "PanelContent1";
             PanelContent1.Size = new Size(441, 186);
             PanelContent1.TabIndex = 2;
+            PanelContent1.Paint += PanelContent1_Paint;
             // 
             // lblAES
             // 
